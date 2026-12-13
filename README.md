@@ -1,4 +1,4 @@
-# 6-degree-of-freedom-robotic-arm
+# [Work in progress]6-degree-of-freedom-robotic-arm
 
 This repository contains a ROS 2 Jazzy project for a 6-degree-of-freedom robotic arm. It supports two operating modes:
 
