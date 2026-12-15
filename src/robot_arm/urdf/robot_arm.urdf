@@ -74,4 +74,22 @@
     <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
   </joint>
 
+  <link name="link4">
+    <visual>
+      <origin rpy="-1.57075 3.14159 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://robot_arm/meshes/link4.stl" scale="0.01 0.01 0.01"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="link3_to_link4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="-1.325 -0.3 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1"/>
+  </joint>
+
 </robot>
