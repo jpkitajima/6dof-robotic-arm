@@ -1,7 +1,7 @@
 """ROS 2 dummy node that simulates the bus servo adapter interface.
 
 Publishes:
-- st3215_angle_read (std_msgs/Float32MultiArray): [0.0, 0.0, 0.0] every 0.5 seconds
+- st3215_angle_read (std_msgs/Float32MultiArray): [0.0, 0.0, 0.0, 0.0] every 0.5 seconds
 - /joint_states (sensor_msgs/JointState): current joint angles for RViz visualization
 
 Subscribes:
@@ -27,6 +27,7 @@ class ServoAdapterDummy(Node):
         1: 'base_to_link1',
         2: 'link1_to_link2',
         3: 'link2_to_link3',
+        4: 'link3_to_link4',
     }
 
     def __init__(self) -> None:
