@@ -28,6 +28,7 @@ class ServoAdapterDummy(Node):
         2: 'link1_to_link2',
         3: 'link2_to_link3',
         4: 'link3_to_link4',
+        5: 'link4_to_link5',
     }
 
     def __init__(self) -> None:
