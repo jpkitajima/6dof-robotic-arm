@@ -8,8 +8,8 @@ from std_msgs.msg import Float32MultiArray
 class ForwardKinematics(Node):
     """Forward-kinematics node for a 3DOF arm.
 
-    Subscribes to `st3215_angle_read` with `[theta1, theta2, theta3]` and publishes
-    `cartesian_xyz_read` with `[x, y, z]`.
+    Subscribes to `st3215_angle_read` with five values, using the first three as
+    `[theta1, theta2, theta3]`, and publishes `cartesian_xyz_read` with `[x, y, z]`.
 
     Notes on equations:
     - theta1 is the base yaw, so it should not affect z.
@@ -52,9 +52,9 @@ class ForwardKinematics(Node):
 
     def _on_angles(self, msg: Float32MultiArray) -> None:
         data = list(msg.data)
-        if len(data) != 3:
+        if len(data) != 5:
             self.get_logger().error(
-                f'Invalid st3215_angle_read received. Expected 3 values, got {len(data)}.'
+                f'Invalid st3215_angle_read received. Expected 5 values, got {len(data)}.'
             )
             return
 
