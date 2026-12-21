@@ -15,10 +15,8 @@ class InverseKinematics(Node):
     # for setting all angles to 0:  
     L1 = 0.1275  # Length of the first arm segment in meters
     L2 = 0.132804  # Length of the second arm segment in meters
-    PEN_OFFSET = 0.02  # Offset for the pen in meters
-    L3 = 0.13075  + PEN_OFFSET# Length of the third arm segment in meters
-
-    MOTOR_2_OFFSET = 0.02183  # Offset between axis of motor 2 and axis of motor 1 in meters
+    L3_EXTENSION = 0.09539  # Extension length for the third arm segment in meters
+    L3 = 0.13075 + L3_EXTENSION  # Length of the third arm segment in meters
 
     THETA_1_CHANNEL = 1
     THETA_2_CHANNEL = 2
@@ -173,7 +171,7 @@ class InverseKinematics(Node):
             tuple: (reachability metric, vertical distance, horizontal distance)
         """
         s = z - self.L1
-        r = ((x + self.MOTOR_2_OFFSET*math.cos(theta1)) ** 2 + (y + self.MOTOR_2_OFFSET*math.sin(theta1)) ** 2) ** 0.5
+        r = math.hypot(x, y)
         reachability = (r ** 2 + s ** 2 - self.L2 ** 2 - self.L3 ** 2) / (2 * self.L2 * self.L3)
         return reachability, s, r
 

@@ -19,11 +19,8 @@ class ForwardKinematics(Node):
         s = L2*sin(theta2) + L3*sin(theta2 + theta3)
       so:
         z = L1 + s
-        x = (r - motor2_offset)*cos(theta1)
-        y = (r - motor2_offset)*sin(theta1)
-
-    The `motor2_offset` term matches the inverse kinematics node, which uses an offset between
-    the axis of motor 1 and motor 2 when computing r.
+        x = r*cos(theta1)
+        y = r*sin(theta1)
     """
 
     VERSION = 1.0
@@ -31,11 +28,8 @@ class ForwardKinematics(Node):
     # Link lengths (meters). Matches `robot_arm.inverse_kinematics.inverse_kinematics.InverseKinematics`.
     L1 = 0.1275
     L2 = 0.132804
-    PEN_OFFSET = 0.02
-    L3 = 0.13075 + PEN_OFFSET
-
-    # Offset between axis of motor 1 and axis of motor 2 (meters).
-    MOTOR_2_OFFSET = 0.02183
+    L3_EXTENSION = 0.09539
+    L3 = 0.13075 + L3_EXTENSION
 
     def __init__(self) -> None:
         super().__init__('forward_kinematics_node')
@@ -78,10 +72,9 @@ class ForwardKinematics(Node):
         r_plane = (self.L2 * math.cos(t2)) + (self.L3 * math.cos(t2 + t3))
         z = self.L1 + (self.L2 * math.sin(t2)) + (self.L3 * math.sin(t2 + t3))
 
-        # Convert planar r into world x/y, consistent with the IK node's motor-2 offset model.
-        r_from_motor1_axis = r_plane - self.MOTOR_2_OFFSET
-        x = math.cos(t1) * r_from_motor1_axis
-        y = math.sin(t1) * r_from_motor1_axis
+        # Convert planar r into world x/y.
+        x = math.cos(t1) * r_plane
+        y = math.sin(t1) * r_plane
 
         if not (math.isfinite(x) and math.isfinite(y) and math.isfinite(z)):
             self.get_logger().warn(
