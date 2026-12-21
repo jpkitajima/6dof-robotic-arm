@@ -5,17 +5,13 @@
 #include <optional>
 
 #include "angles/angles.h"
+#include "robot_arm_kinematics_cpp/kinematics_constants.hpp"
 #include "rclcpp/rclcpp.hpp"
 #include "std_msgs/msg/float32_multi_array.hpp"
 
 class InverseKinematicsCppNode : public rclcpp::Node
 {
 public:
-  static constexpr double L1 = 0.1275;  // Length of the first arm segment in meters
-  static constexpr double L2 = 0.132804;  // Length of the second arm segment in meters
-  static constexpr double L3_EXTENSION = 0.09539;  // Extension length for the third arm segment in meters
-  static constexpr double L3 = 0.13075 + L3_EXTENSION;  // Length of the third arm segment in meters
-
   static constexpr int THETA_1_CHANNEL = 1;
   static constexpr int THETA_2_CHANNEL = 2;
   static constexpr int THETA_3_CHANNEL = 3;
@@ -39,8 +35,10 @@ private:
   double calculate_theta_2_radians(
     double h, double r, double theta3)
   {
-    const double a = L3 * std::cos(theta3) + L2;
-    const double b = L3 * std::sin(theta3);
+    const double a =
+      robot_arm_kinematics_cpp::L3 * std::cos(theta3) +
+      robot_arm_kinematics_cpp::L2;
+    const double b = robot_arm_kinematics_cpp::L3 * std::sin(theta3);
     return std::atan2(h, r) - std::atan2(b, a);
   }
 
@@ -61,7 +59,10 @@ private:
 
   double calculate_reachability(double h, double r)
   {
-    const double d = (r * r + h * h - L3 * L3 - L2 * L2) / (2 * L3 * L2);
+    const double d =
+      (r * r + h * h - robot_arm_kinematics_cpp::L3 * robot_arm_kinematics_cpp::L3 -
+      robot_arm_kinematics_cpp::L2 * robot_arm_kinematics_cpp::L2) /
+      (2 * robot_arm_kinematics_cpp::L3 * robot_arm_kinematics_cpp::L2);
     return d;
   }
 
@@ -69,7 +70,7 @@ private:
   std::optional<std::array<double, 3>> calculate_inverse_kinematics(float x, float y, float z)
   {
     const double theta1_radians = calculate_theta_1_radians(y, x);
-    const double h = z - L1;
+    const double h = z - robot_arm_kinematics_cpp::L1;
     const double r = std::hypot(x, y);
 
     const auto theta3_candidates_radians = calculate_theta_3_radians(h, r);

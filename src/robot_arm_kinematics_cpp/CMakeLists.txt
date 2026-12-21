@@ -11,10 +11,12 @@ find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 
 add_executable(inverse_kinematics_node src/inverse_kinematics_node.cpp)
+target_include_directories(inverse_kinematics_node PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 ament_target_dependencies(inverse_kinematics_node angles rclcpp std_msgs)
 
 add_executable(forward_kinematics_node src/forward_kinematics_node.cpp)
-ament_target_dependencies(forward_kinematics_node rclcpp)
+target_include_directories(forward_kinematics_node PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+ament_target_dependencies(forward_kinematics_node rclcpp std_msgs)
 
 install(TARGETS
   inverse_kinematics_node

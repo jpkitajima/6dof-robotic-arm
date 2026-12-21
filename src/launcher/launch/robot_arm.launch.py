@@ -75,8 +75,8 @@ def generate_launch_description():
         ),
 
         Node(
-            package='robot_arm',
-            executable='forward_kinematics',
+            package='robot_arm_kinematics_cpp',
+            executable='forward_kinematics_node',
             name='forward_kinematics',
             output='screen'
         ),
