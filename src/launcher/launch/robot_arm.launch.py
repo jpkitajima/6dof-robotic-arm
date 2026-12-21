@@ -82,8 +82,8 @@ def generate_launch_description():
         ),
 
         Node(
-            package='cartesian_command_cpp',
-            executable='cartesian_command_cpp_node',
+            package='robot_arm_kinematics_cpp',
+            executable='inverse_kinematics_node',
             name='inverse_kinematics_cpp',
             output='screen'
         ),

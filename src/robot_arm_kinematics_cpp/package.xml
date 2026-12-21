@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>cartesian_command_cpp</name>
+  <name>robot_arm_kinematics_cpp</name>
   <version>0.0.0</version>
-  <description>A minimal C++ node that sends one Cartesian target to the robot arm.</description>
+  <description>C++ kinematics nodes for the robot arm.</description>
   <maintainer email="noreply@example.com">Kitajima</maintainer>
   <license>MIT</license>
 

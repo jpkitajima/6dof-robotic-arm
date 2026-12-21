@@ -87,28 +87,28 @@ When `run.sh` starts in `real` mode, it installs the required `udev` rule and la
 
 You control the physical robot through the same browser UI used for the simulated robot.
 
-## C++ Cartesian Command Node
+## C++ Kinematics Nodes
 
-The `cartesian_command_cpp` package contains a minimal C++ publisher for the existing
-`cartesian_xyz` topic. It publishes the target `[0.20, 0.05, 0.15]` meters once, after
-a subscriber (the inverse-kinematics node) is available. It is not included in the
-default launch.
+The `robot_arm_kinematics_cpp` package contains the C++ `inverse_kinematics_node` and
+a boilerplate `forward_kinematics_node`. The inverse-kinematics node subscribes to
+`cartesian_xyz` and publishes servo angles to `st3215_angle`. The forward-kinematics
+node is only a ROS 2 node skeleton; forward-kinematics behavior has not been implemented.
 
 Build the package from the workspace root after sourcing ROS 2 Jazzy:
 
 ```bash
-colcon build --packages-select cartesian_command_cpp
+colcon build --packages-select robot_arm_kinematics_cpp
 source install/setup.bash
 ```
 
-With the robot nodes running in another terminal, explicitly run the publisher:
+To run the inverse-kinematics node by itself (if it is not already started by a launch file):
 
 ```bash
-ros2 run cartesian_command_cpp cartesian_command_cpp_node
+ros2 run robot_arm_kinematics_cpp inverse_kinematics_node
 ```
 
-This command sends a movement target and can move the physical arm. Test in `dummy`
-mode first, and run it only when the target movement is intended.
+The node can move the physical arm when connected to the hardware. Test in `dummy`
+mode first.
 
 ## Web Interface
 
@@ -148,5 +148,5 @@ These actions are useful as demos and as examples of scripted robot motion.
 - `run.sh`: launches the project in `dummy` or `real` mode
 - `src/launcher`: ROS launch files and RViz configuration
 - `src/robot_arm`: robot nodes, kinematics, web server, plotting, and servo adapters
-- `src/cartesian_command_cpp`: minimal C++ Cartesian target publisher
+- `src/robot_arm_kinematics_cpp`: C++ inverse- and forward-kinematics nodes
 - `docs/images`: screenshots and reference images used in this README
